@@ -15,6 +15,7 @@ Built with **React**, **Vite**, and **lucide-react** — bundled directly from t
 
 ## What changed and why
 
+- **Visual refresh:** Cool blue surfaces with neon-gold accents, animated page/card entrances, glowing focus states, and subtle 3D hover lifts on summary and board cards. Light and dark themes both follow the new palette, while reduced-motion preferences are respected.
 - **Removed:**
   - **Dead `Admin` and `Hiring` links** from the sidebar: they had no data in this view and pulled focus from active production jobs.
   - **Separate `ID`, `Brand`, and `Type` table columns** from the main row grid: 9 horizontal columns forced scrolling on laptops and broke phone screens. Those fields remain visible in a compact sub-line (`WRD-128 · Bloom Men · Shoot Prep`) and in the slide-over detail drawer, so no data is lost.
