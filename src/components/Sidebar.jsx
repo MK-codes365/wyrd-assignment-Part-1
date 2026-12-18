@@ -134,10 +134,6 @@ function Sidebar({
             );
           })}
         </nav>
-
-        <div className="sidebar-footer">
-          <kbd>/</kbd> search · <kbd>Esc</kbd> close
-        </div>
       </aside>
     </>
   );
