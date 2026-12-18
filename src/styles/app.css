@@ -532,20 +532,23 @@ h1 {
 }
 
 /* Sticky Filter Bar */
-.toolbar {
+.toolbar-sticky {
   position: sticky;
   top: 0;
   z-index: 20;
+  padding: 10px 0 14px;
+  margin-bottom: 10px;
+  background: var(--bg-page);
+}
+
+.toolbar {
   display: flex;
   flex-direction: column;
   gap: 11px;
   padding: 13px 15px;
-  margin-bottom: 24px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: var(--bg-surface-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--bg-surface);
   box-shadow: var(--shadow-sm);
 }
 
@@ -1545,8 +1548,10 @@ html[data-theme="dark"] .avatar-6 { background: #3e2230; color: #ebbcd2; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .toolbar {
+  .toolbar-sticky {
     position: static;
+    padding: 0;
+    margin-bottom: 20px;
   }
 }
 

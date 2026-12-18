@@ -54,7 +54,8 @@ export default function FilterBar({
   }
 
   return (
-    <section className="toolbar" aria-label="Filters and view options">
+    <div className="toolbar-sticky">
+      <section className="toolbar" aria-label="Filters and view options">
       <div className="toolbar-search">
         <Search size={16} className="search-icon" aria-hidden="true" />
         <label className="sr-only" htmlFor="search-input">
@@ -198,6 +199,7 @@ export default function FilterBar({
           )}
         </div>
       )}
-    </section>
+      </section>
+    </div>
   );
 }
