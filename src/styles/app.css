@@ -1119,50 +1119,66 @@ html[data-theme="dark"] .avatar-6 { background: #3e2230; color: #ebbcd2; }
   background: var(--bg-hover);
 }
 
+.main.is-board {
+  max-width: none;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
 /* Board View */
 .board-grid {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(256px, 1fr);
-  gap: 14px;
-  overflow-x: auto;
-  padding-bottom: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
   align-items: start;
 }
 
 .board-col {
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--bg-sidebar);
   overflow: hidden;
 }
 
-.board-col[data-status="blocked"] { border-top: 3px solid var(--warn); }
-.board-col[data-status="client_review"] { border-top: 3px solid var(--client); }
-.board-col[data-status="in_progress"] { border-top: 3px solid var(--progress); }
-.board-col[data-status="todo"] { border-top: 3px solid var(--todo); }
-.board-col[data-status="done"] { border-top: 3px solid var(--done); }
-
 .board-col-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 14px;
+  gap: 6px;
+  padding: 11px 12px;
   border-bottom: 1px solid var(--border);
 }
 
+.board-col-heading {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.board-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
 .board-col-title {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .board-col-body {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 10px;
+  gap: 9px;
+  padding: 9px;
 }
 
 .board-empty {
@@ -1174,10 +1190,11 @@ html[data-theme="dark"] .avatar-6 { background: #3e2230; color: #ebbcd2; }
 
 .board-card {
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
+  gap: 7px;
+  padding: 11px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-surface);
@@ -1194,7 +1211,11 @@ html[data-theme="dark"] .avatar-6 { background: #3e2230; color: #ebbcd2; }
 }
 
 .board-card.is-overdue {
-  border-left: 3px solid var(--danger);
+  border-color: var(--danger-ring);
+}
+
+.board-card.is-overdue:hover {
+  border-color: var(--danger);
 }
 
 .board-card.is-done .board-card-title {
@@ -1206,30 +1227,47 @@ html[data-theme="dark"] .avatar-6 { background: #3e2230; color: #ebbcd2; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
 }
 
 .board-card-title {
   display: flex;
   align-items: flex-start;
-  gap: 7px;
-  font-size: 14px;
+  gap: 6px;
+  font-size: 13.5px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.32;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .board-card-client {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
   color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.board-card-due {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.board-card-due .due-date {
+  font-size: 12px;
+}
+
+.board-card-due.is-overdue .due-date { color: var(--danger); }
+.board-card-due.is-overdue .due-badge { color: var(--danger); background: var(--danger-bg); }
+.board-card-due.is-today .due-badge {
+  color: var(--text);
+  background: var(--bg-sidebar);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
 }
 
 .board-card-foot {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 8px;
   padding-top: 8px;
   border-top: 1px solid var(--border);
 }
@@ -1548,6 +1586,11 @@ html[data-theme="dark"] .avatar-6 { background: #3e2230; color: #ebbcd2; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .board-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
   .toolbar-sticky {
     position: static;
     padding: 0;
@@ -1579,6 +1622,10 @@ html[data-theme="dark"] .avatar-6 { background: #3e2230; color: #ebbcd2; }
   .toolbar-selects,
   .toolbar-selects.is-board {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .board-grid {
+    grid-template-columns: 1fr;
   }
 
   .col-head {

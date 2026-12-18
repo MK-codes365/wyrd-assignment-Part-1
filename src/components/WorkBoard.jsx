@@ -61,7 +61,10 @@ export default function WorkBoard({
         return (
           <div key={status} className="board-col" data-status={status}>
             <div className="board-col-head">
-              <span className="board-col-title">{STATUS_META[status].label}</span>
+              <span className="board-col-heading">
+                <span className={`board-dot seg-${status === "client_review" ? "client" : status === "in_progress" ? "progress" : status}`} aria-hidden="true" />
+                <span className="board-col-title">{STATUS_META[status].label}</span>
+              </span>
               <span className="group-count">{colItems.length}</span>
             </div>
 
@@ -100,12 +103,13 @@ export default function WorkBoard({
                         {item.client} · {item.type}
                       </div>
 
+                      <div className={`board-card-due ${dueClass}`}>
+                        <span className="due-date">{formatShortDate(item.due)}</span>
+                        {dueBadge && <span className="due-badge">{dueBadge}</span>}
+                      </div>
+
                       <div className="board-card-foot">
                         <OwnerList owners={item.owners} peopleMap={peopleMap} compact />
-                        <div className={`due-cell ${dueClass}`}>
-                          <span className="due-date">{formatShortDate(item.due)}</span>
-                          {dueBadge && <span className="due-badge">{dueBadge}</span>}
-                        </div>
                       </div>
                     </button>
                   );

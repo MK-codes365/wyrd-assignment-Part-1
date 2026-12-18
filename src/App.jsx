@@ -191,7 +191,7 @@ export default function App() {
         onToggleOwner={handleToggleOwner}
       />
 
-      <main className="main">
+      <main className={`main ${viewMode === "board" ? "is-board" : ""}`}>
         <header className="page-head">
           <div className="page-head-row">
             <div className="page-title-block">
