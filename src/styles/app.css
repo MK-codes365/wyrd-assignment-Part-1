@@ -54,8 +54,9 @@ kbd {
   top: 0;
   height: 100vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
-  transition: width 200ms var(--ease), padding 200ms var(--ease), opacity 160ms ease, background-color 180ms ease, border-color 180ms ease;
+  transition: opacity 160ms ease, background-color 180ms ease, border-color 180ms ease;
 }
 
 .sidebar.is-collapsed {
@@ -732,7 +733,7 @@ html[data-theme="dark"] .field select:focus {
   background: var(--bg-surface);
   box-shadow: var(--shadow-xs);
   overflow: hidden;
-  animation: fadeUp 200ms var(--ease);
+  contain: layout style;
 }
 
 .work-group[data-tone="danger"] { border-left: 4px solid var(--danger); }
@@ -844,6 +845,8 @@ html[data-theme="dark"] .field select:focus {
   background: transparent;
   text-align: left;
   cursor: pointer;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
   transition: background-color 140ms var(--ease);
 }
 
@@ -882,12 +885,24 @@ html[data-theme="dark"] .field select:focus {
 }
 
 .critical-dot {
+  position: relative;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--danger);
   flex-shrink: 0;
-  animation: pulseDot 2.2s ease-in-out infinite;
+}
+
+.critical-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid var(--danger);
+  opacity: 0;
+  transform: scale(0.6);
+  animation: pulseRing 2.2s ease-out infinite;
+  will-change: transform, opacity;
 }
 
 .row-sub {
@@ -1139,6 +1154,7 @@ html[data-theme="dark"] .avatar-6 { background: #3e2230; color: #ebbcd2; }
   border-radius: var(--radius-lg);
   background: var(--bg-sidebar);
   overflow: hidden;
+  contain: layout style;
 }
 
 .board-col-head {
@@ -1201,7 +1217,9 @@ html[data-theme="dark"] .avatar-6 { background: #3e2230; color: #ebbcd2; }
   box-shadow: var(--shadow-xs);
   text-align: left;
   cursor: pointer;
-  transition: transform 150ms var(--ease), box-shadow 150ms var(--ease), border-color 150ms var(--ease);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 156px;
+  transition: transform 150ms var(--ease), border-color 150ms var(--ease);
 }
 
 .board-card:hover {
@@ -1331,7 +1349,6 @@ html[data-theme="dark"] .avatar-6 { background: #3e2230; color: #ebbcd2; }
   position: fixed;
   inset: 0;
   background: rgba(12, 12, 11, 0.5);
-  backdrop-filter: blur(2px);
   z-index: 40;
   animation: fadeIn 150ms ease;
 }
@@ -1348,6 +1365,7 @@ html[data-theme="dark"] .avatar-6 { background: #3e2230; color: #ebbcd2; }
   z-index: 50;
   padding: 26px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -1487,11 +1505,6 @@ html[data-theme="dark"] .avatar-6 { background: #3e2230; color: #ebbcd2; }
 }
 
 /* Motion */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -1502,9 +1515,10 @@ html[data-theme="dark"] .avatar-6 { background: #3e2230; color: #ebbcd2; }
   to { transform: translateX(0); opacity: 1; }
 }
 
-@keyframes pulseDot {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.45); }
-  50% { box-shadow: 0 0 0 5px rgba(198, 40, 40, 0); }
+/* GPU-composited ring animation (transform + opacity only, zero repaints) */
+@keyframes pulseRing {
+  0% { transform: scale(0.6); opacity: 0.7; }
+  75%, 100% { transform: scale(1.7); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

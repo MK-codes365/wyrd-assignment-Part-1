@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Clapperboard, LayoutGrid, PackageCheck, PanelLeftClose, SlidersHorizontal, X } from "lucide-react";
 import { getClientStats, getOwnerCounts, getStageCounts } from "../lib/triage";
 import { getAvatarClass } from "../lib/format";
@@ -9,7 +10,7 @@ const STAGE_ITEMS = [
   { id: "deliveries", label: "Deliveries", Icon: PackageCheck },
 ];
 
-export default function Sidebar({
+function Sidebar({
   items,
   clients,
   people,
@@ -137,3 +138,5 @@ export default function Sidebar({
     </>
   );
 }
+
+export default memo(Sidebar);

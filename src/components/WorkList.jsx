@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { ChevronDown, ChevronRight, Inbox, SearchX } from "lucide-react";
 import { formatDueBadge, formatShortDate } from "../lib/format";
 import { isBlocked, isDueToday, isOverdue } from "../lib/triage";
@@ -6,7 +7,7 @@ import OwnerList from "./OwnerList";
 
 const DEFAULT_GROUP_LIMIT = 25;
 
-export default function WorkList({
+function WorkList({
   groups,
   mode,
   filters,
@@ -193,3 +194,5 @@ export default function WorkList({
     </section>
   );
 }
+
+export default memo(WorkList);

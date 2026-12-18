@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Columns3, List, Menu, Moon, PanelLeftOpen, Sun } from "lucide-react";
 import { CLIENTS, PEOPLE, PEOPLE_MAP, TODAY, buildItemsForMode } from "./lib/data";
 import {
@@ -107,18 +107,18 @@ export default function App() {
     setFilters((prev) => ({ ...prev, ...patch }));
   }
 
-  function handleModeChange(nextMode) {
+  const handleModeChange = useCallback((nextMode) => {
     setMode(nextMode);
     setSelectedId(null);
     setExpandedLimits(new Map());
-  }
+  }, []);
 
-  function handleSelectStage(stageId) {
-    updateFilters({ stage: stageId, client: "all", owner: "all" });
+  const handleSelectStage = useCallback((stageId) => {
+    setFilters((prev) => ({ ...prev, stage: stageId, client: "all", owner: "all" }));
     setSidebarOpen(false);
-  }
+  }, []);
 
-  function handleToggleClient(clientName) {
+  const handleToggleClient = useCallback((clientName) => {
     setFilters((prev) => ({
       ...prev,
       client: prev.client === clientName ? "all" : clientName,
@@ -126,9 +126,9 @@ export default function App() {
       owner: "all",
     }));
     setSidebarOpen(false);
-  }
+  }, []);
 
-  function handleToggleOwner(initials) {
+  const handleToggleOwner = useCallback((initials) => {
     setFilters((prev) => ({
       ...prev,
       owner: prev.owner === initials ? "all" : initials,
@@ -136,43 +136,47 @@ export default function App() {
       client: "all",
     }));
     setSidebarOpen(false);
-  }
+  }, []);
 
-  function handleFocusToggle(focusId) {
+  const handleFocusToggle = useCallback((focusId) => {
     setFilters((prev) => {
       const nextFocus = prev.focus === focusId ? "" : focusId;
       return { ...prev, focus: nextFocus, status: nextFocus ? "all" : prev.status };
     });
-  }
+  }, []);
 
-  function handleBarFilter(type, value) {
+  const handleBarFilter = useCallback((type, value) => {
     setFilters((prev) => {
       if (type === "focus") {
         return { ...prev, focus: prev.focus === value ? "" : value, status: "all" };
       }
       return { ...prev, focus: "", status: prev.status === value ? "all" : value };
     });
-  }
+  }, []);
 
-  function handleToggleGroup(groupId, nextCollapsed) {
+  const handleToggleGroup = useCallback((groupId, nextCollapsed) => {
     setCollapsedOverrides((prev) => {
       const copy = new Map(prev);
       copy.set(groupId, nextCollapsed);
       return copy;
     });
-  }
+  }, []);
 
-  function handleShowMore(key) {
+  const handleShowMore = useCallback((key) => {
     setExpandedLimits((prev) => {
       const copy = new Map(prev);
       copy.set(key, Number.MAX_SAFE_INTEGER);
       return copy;
     });
-  }
+  }, []);
 
-  function handleResetFilters() {
+  const handleResetFilters = useCallback(() => {
     setFilters(EMPTY_FILTERS);
-  }
+  }, []);
+
+  const handleCloseMobile = useCallback(() => setSidebarOpen(false), []);
+  const handleCollapseDesktop = useCallback(() => setSidebarCollapsed(true), []);
+  const handleLoadNormal = useCallback(() => handleModeChange("normal"), [handleModeChange]);
 
   return (
     <div className="app-shell">
@@ -184,8 +188,8 @@ export default function App() {
         today={TODAY}
         isOpen={sidebarOpen}
         isCollapsed={sidebarCollapsed}
-        onCloseMobile={() => setSidebarOpen(false)}
-        onCollapseDesktop={() => setSidebarCollapsed(true)}
+        onCloseMobile={handleCloseMobile}
+        onCollapseDesktop={handleCollapseDesktop}
         onSelectStage={handleSelectStage}
         onToggleClient={handleToggleClient}
         onToggleOwner={handleToggleOwner}
@@ -320,7 +324,7 @@ export default function App() {
             onShowMore={handleShowMore}
             onSelectItem={setSelectedId}
             onResetFilters={handleResetFilters}
-            onLoadNormal={() => handleModeChange("normal")}
+            onLoadNormal={handleLoadNormal}
           />
         ) : (
           <WorkBoard
@@ -333,7 +337,7 @@ export default function App() {
             onShowMore={handleShowMore}
             onSelectItem={setSelectedId}
             onResetFilters={handleResetFilters}
-            onLoadNormal={() => handleModeChange("normal")}
+            onLoadNormal={handleLoadNormal}
           />
         )}
       </main>

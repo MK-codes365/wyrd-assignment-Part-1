@@ -9,8 +9,8 @@
 
   --text: #141413;
   --text-soft: #464540;
-  --text-muted: #68665e;
-  --text-faint: #8f8c82;
+  --text-muted: #5e5c55;
+  --text-faint: #6c6a62;
 
   --danger: #c62828;
   --danger-bg: rgba(198, 40, 40, 0.09);
@@ -51,8 +51,8 @@ html[data-theme="dark"] {
 
   --text: #f3f2ee;
   --text-soft: #c5c3ba;
-  --text-muted: #939188;
-  --text-faint: #6c6a62;
+  --text-muted: #9e9c93;
+  --text-faint: #8a8880;
 
   --danger: #f47166;
   --danger-bg: rgba(244, 113, 102, 0.14);

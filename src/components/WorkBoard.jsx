@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Inbox, SearchX } from "lucide-react";
 import { formatDueBadge, formatShortDate } from "../lib/format";
 import { STATUS_META, STATUS_ORDER, isBlocked, isDueToday, isOverdue } from "../lib/triage";
@@ -5,7 +6,7 @@ import OwnerList from "./OwnerList";
 
 const BOARD_COLUMN_LIMIT = 15;
 
-export default function WorkBoard({
+function WorkBoard({
   items,
   mode,
   expandedLimits,
@@ -132,3 +133,5 @@ export default function WorkBoard({
     </section>
   );
 }
+
+export default memo(WorkBoard);

@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { AlertTriangle, Ban, Clock, MessageSquare } from "lucide-react";
 import { formatShortDate } from "../lib/format";
 
@@ -10,7 +11,7 @@ const BAR_SEGMENTS = [
   { key: "done", label: "Done", filterType: "status", filterValue: "done" },
 ];
 
-export default function SummaryStrip({ counts, breakdown, focus, today, onFocusToggle, onBarFilter }) {
+function SummaryStrip({ counts, breakdown, focus, today, onFocusToggle, onBarFilter }) {
   const cards = [
     {
       id: "late",
@@ -120,3 +121,5 @@ export default function SummaryStrip({ counts, breakdown, focus, today, onFocusT
     </section>
   );
 }
+
+export default memo(SummaryStrip);
