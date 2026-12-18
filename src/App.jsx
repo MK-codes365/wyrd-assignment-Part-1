@@ -245,7 +245,7 @@ export default function App() {
               <div className="segmented" role="group" aria-label="Layout view">
                 <button
                   type="button"
-                  className={`seg-btn seg-icon ${viewMode === "list" ? "is-active" : ""}`}
+                  className={`seg-btn ${viewMode === "list" ? "is-active" : ""}`}
                   aria-pressed={viewMode === "list"}
                   onClick={() => setViewMode("list")}
                 >
@@ -254,7 +254,7 @@ export default function App() {
                 </button>
                 <button
                   type="button"
-                  className={`seg-btn seg-icon ${viewMode === "board" ? "is-active" : ""}`}
+                  className={`seg-btn ${viewMode === "board" ? "is-active" : ""}`}
                   aria-pressed={viewMode === "board"}
                   onClick={() => setViewMode("board")}
                 >

@@ -3,7 +3,7 @@ import peopleData from "../../data/people-and-clients.json";
 import { addDaysIso } from "./format";
 
 export const TODAY = workData.today;
-export const BASE_ITEMS = workData.items;
+const BASE_ITEMS = workData.items;
 export const PEOPLE = peopleData.people;
 export const CLIENTS = peopleData.clients;
 

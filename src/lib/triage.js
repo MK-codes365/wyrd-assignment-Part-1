@@ -1,16 +1,16 @@
 import { diffDays } from "./format";
 
 export const STATUS_META = {
-  blocked: { label: "Blocked", order: 0 },
-  client_review: { label: "Client review", order: 1 },
-  in_progress: { label: "In progress", order: 2 },
-  todo: { label: "To do", order: 3 },
-  done: { label: "Done", order: 4 },
+  blocked: { label: "Blocked" },
+  client_review: { label: "Client review" },
+  in_progress: { label: "In progress" },
+  todo: { label: "To do" },
+  done: { label: "Done" },
 };
 
 export const STATUS_ORDER = ["blocked", "client_review", "in_progress", "todo", "done"];
 
-export const PRIORITY_RANK = {
+const PRIORITY_RANK = {
   urgent: 4,
   high: 3,
   normal: 2,
