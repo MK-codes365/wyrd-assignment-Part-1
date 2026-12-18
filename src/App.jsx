@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Columns3, List, Menu, Moon, Sun } from "lucide-react";
+import { Columns3, List, Menu, Moon, PanelLeftOpen, Sun } from "lucide-react";
 import { CLIENTS, PEOPLE, PEOPLE_MAP, TODAY, buildItemsForMode } from "./lib/data";
 import {
   EMPTY_FILTERS,
@@ -39,6 +39,7 @@ export default function App() {
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [selectedId, setSelectedId] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [collapsedOverrides, setCollapsedOverrides] = useState(() => new Map());
   const [expandedLimits, setExpandedLimits] = useState(() => new Map());
 
@@ -182,7 +183,9 @@ export default function App() {
         filters={filters}
         today={TODAY}
         isOpen={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
+        isCollapsed={sidebarCollapsed}
+        onCloseMobile={() => setSidebarOpen(false)}
+        onCollapseDesktop={() => setSidebarCollapsed(true)}
         onSelectStage={handleSelectStage}
         onToggleClient={handleToggleClient}
         onToggleOwner={handleToggleOwner}
@@ -193,6 +196,18 @@ export default function App() {
           <div className="page-head-row">
             <div className="page-title-block">
               <div className="eyebrow-row">
+                {sidebarCollapsed && (
+                  <button
+                    type="button"
+                    className="icon-btn desktop-only"
+                    onClick={() => setSidebarCollapsed(false)}
+                    aria-label="Open sidebar"
+                    title="Open sidebar"
+                  >
+                    <PanelLeftOpen size={15} />
+                    <span>Sidebar</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   className="icon-btn mobile-only"

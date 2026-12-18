@@ -1,4 +1,4 @@
-import { Clapperboard, LayoutGrid, PackageCheck, SlidersHorizontal, X } from "lucide-react";
+import { Clapperboard, LayoutGrid, PackageCheck, PanelLeftClose, SlidersHorizontal, X } from "lucide-react";
 import { getClientStats, getOwnerCounts, getStageCounts } from "../lib/triage";
 import { getAvatarClass } from "../lib/format";
 
@@ -16,7 +16,9 @@ export default function Sidebar({
   filters,
   today,
   isOpen,
-  onClose,
+  isCollapsed,
+  onCloseMobile,
+  onCollapseDesktop,
   onSelectStage,
   onToggleClient,
   onToggleOwner,
@@ -27,9 +29,12 @@ export default function Sidebar({
 
   return (
     <>
-      {isOpen && <div className="sidebar-backdrop" onClick={onClose} />}
+      {isOpen && <div className="sidebar-backdrop" onClick={onCloseMobile} />}
 
-      <aside className={`sidebar ${isOpen ? "is-open" : ""}`} aria-label="Workspace navigation">
+      <aside
+        className={`sidebar ${isOpen ? "is-open" : ""} ${isCollapsed ? "is-collapsed" : ""}`}
+        aria-label="Workspace navigation"
+      >
         <div className="sidebar-top">
           <div className="brand">
             <span className="brand-mark" aria-hidden="true" />
@@ -37,9 +42,19 @@ export default function Sidebar({
           </div>
           <button
             type="button"
-            className="icon-btn mobile-only"
-            onClick={onClose}
+            className="icon-btn sidebar-close-btn desktop-only"
+            onClick={onCollapseDesktop}
+            aria-label="Close sidebar"
+            title="Close sidebar"
+          >
+            <PanelLeftClose size={15} />
+          </button>
+          <button
+            type="button"
+            className="icon-btn sidebar-close-btn mobile-only"
+            onClick={onCloseMobile}
             aria-label="Close navigation"
+            title="Close navigation"
           >
             <X size={15} />
           </button>
