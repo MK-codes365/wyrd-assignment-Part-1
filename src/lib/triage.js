@@ -117,9 +117,12 @@ export function getBreakdown(items, today) {
 }
 
 export function getStageCounts(items) {
-  const counts = { all: 0, shoots: 0, post: 0, deliveries: 0 };
+  const counts = { all: 0, shoots: 0, post: 0, deliveries: 0, completed: 0 };
   for (const item of items) {
-    if (item.status === "done") continue;
+    if (item.status === "done") {
+      counts.completed++;
+      continue;
+    }
     counts.all++;
     if (STAGE_TYPES.shoots.has(item.type)) counts.shoots++;
     else if (STAGE_TYPES.post.has(item.type)) counts.post++;

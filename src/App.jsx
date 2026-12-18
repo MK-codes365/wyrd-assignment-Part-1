@@ -98,6 +98,7 @@ export default function App() {
   let pageTitle = STAGE_TITLES[filters.stage] || "All work";
   if (filters.client !== "all") pageTitle = filters.client;
   else if (filters.owner !== "all") pageTitle = PEOPLE_MAP.get(filters.owner)?.name || filters.owner;
+  else if (filters.status === "done") pageTitle = "Completed";
 
   let subtitle = `${counts.active} active · ${counts.done} done across ${CLIENTS.length} clients`;
   if (mode === "empty") subtitle = "0 items · empty state";
@@ -114,7 +115,24 @@ export default function App() {
   }, []);
 
   const handleSelectStage = useCallback((stageId) => {
-    setFilters((prev) => ({ ...prev, stage: stageId, client: "all", owner: "all" }));
+    if (stageId === "completed") {
+      setFilters((prev) => ({
+        ...prev,
+        stage: "all",
+        client: "all",
+        owner: "all",
+        focus: "",
+        status: "done",
+      }));
+    } else {
+      setFilters((prev) => ({
+        ...prev,
+        stage: stageId,
+        client: "all",
+        owner: "all",
+        status: prev.status === "done" ? "all" : prev.status,
+      }));
+    }
     setSidebarOpen(false);
   }, []);
 

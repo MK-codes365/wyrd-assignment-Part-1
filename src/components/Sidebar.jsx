@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { Clapperboard, LayoutGrid, PackageCheck, PanelLeftClose, SlidersHorizontal, X } from "lucide-react";
+import { CheckCircle2, Clapperboard, LayoutGrid, PackageCheck, PanelLeftClose, SlidersHorizontal, X } from "lucide-react";
 import { getClientStats, getOwnerCounts, getStageCounts } from "../lib/triage";
 import { getAvatarClass } from "../lib/format";
 
@@ -8,6 +8,7 @@ const STAGE_ITEMS = [
   { id: "shoots", label: "Shoots", Icon: Clapperboard },
   { id: "post", label: "Post", Icon: SlidersHorizontal },
   { id: "deliveries", label: "Deliveries", Icon: PackageCheck },
+  { id: "completed", label: "Completed", Icon: CheckCircle2 },
 ];
 
 function Sidebar({
@@ -65,9 +66,12 @@ function Sidebar({
           <p className="nav-label">Production</p>
           {STAGE_ITEMS.map(({ id, label, Icon }) => {
             const active =
-              filters.stage === id &&
-              filters.client === "all" &&
-              filters.owner === "all";
+              id === "completed"
+                ? filters.status === "done" && filters.client === "all" && filters.owner === "all"
+                : filters.status !== "done" &&
+                  filters.stage === id &&
+                  filters.client === "all" &&
+                  filters.owner === "all";
             return (
               <button
                 key={id}
