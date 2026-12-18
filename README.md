@@ -1,58 +1,48 @@
-# Frontend assignment: "What do I do first?"
+# All work — 10 am Triage Redesign
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+Redesign of the **All work** screen for a production studio tracker (`50` jobs across `5` clients in `data/work-items.json` and `data/people-and-clients.json`).
 
-![The starting screen](docs/starting-screen.png)
+Built with **React**, **Vite**, and **lucide-react** — bundled directly from the JSON files in `data/` with no manual duplication.
 
-All names, clients and brands in this repo are made up.
+## The 3 questions at 10 am
 
-## Your task
+1. **What is late or blocked right now?**
+   Answered in under 5 seconds by the **Late** (`10`) and **Blocked** (`4`) summary cards and the top **Needs attention — Late or blocked** group (`13` items), sorted with blocked and oldest overdue items first. Previously, `blocked` used the same amber diamond as `in_progress`, so overdue blockers like `WRD-128` (`4d late`) were buried halfway down the table.
+2. **What needs to move today, and who owns it?**
+   Answered by the **Due today** (`5`) summary card, the **Due today & urgent** group, and the **Team** sidebar / owner filter wired to `data/people-and-clients.json` (showing full names and roles on hover and in the job drawer).
+3. **What is waiting on clients vs. on our team?**
+   Answered by the **Waiting on client** (`8`) card (highlighting `3` overdue items waiting on client review), distinct `Client review` blue markers, a dedicated **Waiting on client** group for non-overdue items, and per-client `late` / `blk` flags in the sidebar.
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+## What changed and why
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+- **Removed:**
+  - **Dead `Admin` and `Hiring` links** from the sidebar: they had no data in this view and pulled focus from active production jobs.
+  - **Separate `ID`, `Brand`, and `Type` table columns** from the main row grid: 9 horizontal columns forced scrolling on laptops and broke phone screens. Those fields remain visible in a compact sub-line (`WRD-128 · Bloom Men · Shoot Prep`) and in the slide-over detail drawer, so no data is lost.
+  - **Active priority warnings on `done` items** (such as `WRD-127` and `WRD-134`): finished jobs no longer show bright red `URGENT` tags.
+- **Grouped:**
+  - **Urgency-first sections** (`Needs attention — Late or blocked`, `Due today & urgent`, `Waiting on client`, `Upcoming`, and `Completed` collapsed by default), with toggles to switch grouping to `Client`, `Status`, or `Flat list`.
+  - **Progressive group limit (`25` items)** with a **Show remaining** button so the `5× Load` (`250` jobs) state stays fast and scannable.
+- **Moved:**
+  - **Overdue and blocked items** from ID order to the top of the screen, with distinct shapes/colors per status and relative due tags (`4d late`, `Today`).
+  - **Full job details and owner profiles** (`Riya Menon · Producer`, etc.) into a slide-over detail drawer on click, keeping rows calm at a glance.
+  - **Sidebar items (`Shoots`, `Post`, `Deliveries`, Clients, Team)** from static `#` links into live filters over the JSON data.
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
-
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
-
-**Time:** about 5 hours in total. Take up to 5 days.
-
-**AI tools are allowed.** Add a short note on how you used them.
-
-## Run it
-
-No install needed. From this folder:
+## Run locally
 
 ```bash
-python3 -m http.server 8000
-# or: npx serve .
+npm install
+npm run dev
 ```
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
+Build for production (outputs `dist/`):
 
-## The data
+```bash
+npm run build
+npm run preview
+```
 
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
-- `data/people-and-clients.json`: who the initials belong to, and each client's brands.
+Use the top controls to switch between **Normal (50)**, **Empty (0)**, and **5× Load (250)** states, **List / Board** views, and **Light / Dark** themes. Press `/` to focus search and `Esc` to close the detail drawer.
 
-You may add fields if your design needs them; say which and why.
+## AI tools note
 
-## How to submit
-
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
-
-## What we look at
-
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+AI tools were used to inspect the starter repo, help with responsiveness, and work as a pair-programmer during the redesign and testing.

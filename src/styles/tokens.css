@@ -1,0 +1,80 @@
+:root {
+  --bg-page: #f6f6f3;
+  --bg-surface: #ffffff;
+  --bg-surface-glass: rgba(255, 255, 255, 0.88);
+  --bg-sidebar: #edede7;
+  --bg-hover: #f2f1ec;
+  --bg-input: #fafaf7;
+  --border: #e2e1d9;
+  --border-strong: #c9c7bb;
+
+  --text: #141413;
+  --text-soft: #464540;
+  --text-muted: #68665e;
+  --text-faint: #8f8c82;
+
+  --danger: #c62828;
+  --danger-bg: rgba(198, 40, 40, 0.09);
+  --danger-ring: rgba(198, 40, 40, 0.24);
+  --warn: #b45309;
+  --warn-bg: rgba(180, 83, 9, 0.11);
+  --warn-ring: rgba(180, 83, 9, 0.26);
+  --client: #1d5f8f;
+  --client-bg: rgba(29, 95, 143, 0.1);
+  --client-ring: rgba(29, 95, 143, 0.24);
+  --progress: #a1520d;
+  --progress-bg: rgba(161, 82, 13, 0.1);
+  --todo: #5f5e57;
+  --todo-bg: rgba(95, 94, 87, 0.09);
+  --done: #2c6b3d;
+  --done-bg: rgba(44, 107, 61, 0.1);
+
+  --shadow-xs: 0 1px 2px rgba(20, 20, 19, 0.04);
+  --shadow-sm: 0 2px 6px rgba(20, 20, 19, 0.05);
+  --shadow-hover: 0 10px 26px rgba(20, 20, 19, 0.08);
+  --shadow-drawer: -20px 0 48px rgba(20, 20, 19, 0.14);
+
+  --radius-sm: 6px;
+  --radius: 9px;
+  --radius-lg: 12px;
+  --sans: "Plus Jakarta Sans", Arial, Helvetica, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="dark"] {
+  --bg-page: #0f0f0e;
+  --bg-surface: #181816;
+  --bg-surface-glass: rgba(24, 24, 22, 0.86);
+  --bg-sidebar: #141412;
+  --bg-hover: #21211e;
+  --bg-input: #131311;
+  --border: #292925;
+  --border-strong: #3e3d36;
+
+  --text: #f3f2ee;
+  --text-soft: #c5c3ba;
+  --text-muted: #939188;
+  --text-faint: #6c6a62;
+
+  --danger: #f47166;
+  --danger-bg: rgba(244, 113, 102, 0.14);
+  --danger-ring: rgba(244, 113, 102, 0.34);
+  --warn: #f2a94d;
+  --warn-bg: rgba(242, 169, 77, 0.14);
+  --warn-ring: rgba(242, 169, 77, 0.34);
+  --client: #6fb3ea;
+  --client-bg: rgba(111, 179, 234, 0.14);
+  --client-ring: rgba(111, 179, 234, 0.34);
+  --progress: #e89c52;
+  --progress-bg: rgba(232, 156, 82, 0.14);
+  --todo: #a5a399;
+  --todo-bg: rgba(165, 163, 153, 0.12);
+  --done: #79c18c;
+  --done-bg: rgba(121, 193, 140, 0.14);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.5);
+  --shadow-drawer: -20px 0 50px rgba(0, 0, 0, 0.6);
+}
